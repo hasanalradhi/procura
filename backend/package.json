@@ -1,0 +1,26 @@
+{
+  "name": "procura-api",
+  "version": "1.0.0",
+  "description": "Express and MongoDB API for the Procura tender platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node src/scripts/seed.js",
+    "test": "node --test",
+    "dev": "nodemon server.js"
+  },
+  "keywords": ["procurement", "tenders", "bidding"],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mongodb": "^7.5.0",
+    "mongoose": "^9.9.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
