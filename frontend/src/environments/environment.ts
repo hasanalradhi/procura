@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://YOUR-PROCURA-API.onrender.com/api',
+  apiUrl: 'https://procura-api-368l.onrender.com/api',
 } as const;
