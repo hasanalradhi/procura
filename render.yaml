@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: procura-api
+    name: procura-tender-api
     runtime: node
     region: frankfurt
     plan: free

@@ -2,6 +2,12 @@
 
 Procura is a general-purpose tender management platform. Buyers publish and monitor procurement requests; vendors submit competitive bids and follow ranked activity as it updates.
 
+## Live application
+
+- Frontend: [procura-tender.vercel.app](https://procura-tender.vercel.app)
+- API: [procura-tender-api.onrender.com](https://procura-tender-api.onrender.com)
+- API health: [procura-tender-api.onrender.com/api/health](https://procura-tender-api.onrender.com/api/health)
+
 ## Technology
 
 - Angular 22 frontend
@@ -30,9 +36,9 @@ npm run audit:production
 
 ## Deployment
 
-The root `render.yaml` defines the `procura-api` service. Create a Render Blueprint, then provide secret `MONGODB_URI` and the exact Vercel origin as `FRONTEND_URL`. MongoDB network access must allow the Render service.
+The root `render.yaml` defines the `procura-tender-api` service. Connect it as a Render Blueprint only if you want the service managed as infrastructure as code. Provide secret `MONGODB_URI`, set `FRONTEND_URL` to `https://procura-tender.vercel.app`, and allow the service's outbound IP ranges in MongoDB Atlas.
 
-For Vercel, replace `https://YOUR-PROCURA-API.onrender.com/api` in `frontend/src/environments/environment.ts`, import the repository with `frontend` as its Root Directory, deploy, and set Render's `FRONTEND_URL` to the resulting origin. `frontend/vercel.json` supplies the output directory and SPA fallback.
+For Vercel, import the repository with `frontend` as its Root Directory. The production Angular environment uses `https://procura-tender-api.onrender.com/api`, and `frontend/vercel.json` supplies the output directory and SPA fallback.
 
 Verify dashboard loading, tender creation and detail navigation, bidding, polling, direct route refreshes, `/`, and `/api/health`. Never commit `backend/.env` or credentials.
 
